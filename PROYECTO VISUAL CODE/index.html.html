@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinación Académica y Administración de Insumos</title>
+
+    <!-- ====== CSS ====== -->
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f0f0f0; color: #333; }
+        header { background: #1b6b3a; color: #fff; padding: 16px; }
+        header h1 { margin: 0 0 8px; font-size: 20px; }
+        nav a { color: #fff; margin-right: 14px; text-decoration: none; }
+        nav a.activo { text-decoration: underline; font-weight: bold; }
+        main { padding: 16px; max-width: 900px; margin: auto; }
+
+        .bloque { background: #fff; padding: 20px; margin-bottom: 20px; }
+
+        .tarjeta { border-left: 5px solid #1b6b3a; padding: 12px 16px; margin-bottom: 14px; background: #fafafa; }
+        .tarjeta h3 { margin: 0 0 6px; color: #1b6b3a; }
+
+        .horario { background: #1b6b3a; color: #fff; padding: 10px 16px; display: inline-block; margin-bottom: 14px; }
+        .reloj { background: #1b6b3a; color: #fff; padding: 10px 16px; display: inline-block; font-size: 17px; }
+
+        /* ====== GALERÍA ====== */
+.foto-grande { width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto; }
+.pie-foto { text-align: center; margin: 12px 0; font-size: 17px; }
+
+.miniaturas { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.miniaturas img {
+    width: 200px;
+    height: 140px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 3px solid #ccc;
+    border-radius: 6px;
+}
+.miniaturas img:hover { border-color: #1b6b3a; }
+
+        /* ====== VÍNCULOS ====== */
+        .vinculos h2 { color: #1b6b3a; font-size: 22px; margin-top: 0; }
+        .vinculos ul { padding-left: 22px; }
+        .vinculos li { margin-bottom: 12px; font-size: 17px; }
+        .vinculos a { color: #1b6b3a; }
+
+        form { background: #fafafa; padding: 16px; max-width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input, select, textarea { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+        button.enviar { margin-top: 14px; background: #1b6b3a; color: #fff; border: 0; padding: 10px 18px; cursor: pointer; }
+        .aviso { background: #dff0e4; padding: 10px; }
+        .error { color: #b00; }
+        .seccion { display: none; }
+        .seccion.visible { display: block; }
+
+        footer { background: #1b6b3a; color: #fff; text-align: center; padding: 26px 16px; }
+        footer p { margin: 8px 0; font-size: 17px; }
+    </style>
+</head>
+<body>
+
+    <!-- ====== ENCABEZADO ====== -->
+    <header>
+        <h1>Coordinación Académica y Administración de Insumos</h1>
+        <nav>
+            <a href="#" onclick="mostrar('inicio', this); return false;">Inicio</a>
+            <a href="#" onclick="mostrar('servicios', this); return false;">Servicios</a>
+            <a href="#" onclick="mostrar('contacto', this); return false;">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Aviso que llega desde PHP -->
+        <div id="aviso" class="aviso" style="display:none;"></div>
+
+        <!-- ====== INICIO ====== -->
+        <section id="inicio" class="seccion">
+
+            <!-- GALERÍA DE IMÁGENES -->
+            <div class="bloque">
+                <h2>Galería del plantel</h2>
+                 <id="fotoGrande" class="foto-grande"  alt="Puerta de la Coordinación Académica">
+                 <p class="pie-foto" id="pieFoto"> CECyTEM </p>
+
+                <div class="miniaturas">
+                    <img src= "C:\xampp\htdocs\PROYECTO VISUAL CODE\img\images (2).jfif" alt="Puerta de la Coordinación Académica" onclick="verFoto(0)">
+                    <img src= "C:\xampp\htdocs\PROYECTO VISUAL CODE\img\images.jfif" alt="Interior de la oficina de Coordinación" onclick="verFoto(1)">
+                </div>
+            </div>
+
+            <!-- QUÉ ES LA COORDINACIÓN -->
+            <div class="bloque">
+                <h2>¿Qué es la Coordinación Académica?</h2>
+                <p>Es el área del plantel que se encarga de que las clases y el trabajo de los maestros
+                   se lleven en orden: revisa que cada maestro cumpla con su horario, que llegue puntual
+                   y que tenga lo necesario para dar su clase.</p>
+
+                <h2>De qué se encarga</h2>
+                <div class="tarjeta">
+                    <h3>Horarios</h3>
+                    <p>Organiza y revisa los horarios de cada maestro para que no se empalmen las materias.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Puntualidad</h3>
+                    <p>Vigila que los maestros lleguen a tiempo a sus clases y registra las faltas o retrasos.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Estar al corriente</h3>
+                    <p>Lleva el control de que cada maestro tenga su documentación y sus pendientes en regla.</p>
+                </div>
+
+                <h2>Horario de atención</h2>
+                <p class="horario">Lunes a viernes de 7:00 a.m. a 8:00 p.m.</p>
+                <p class="reloj" id="reloj"></p>
+            </div>
+
+            <!-- VÍNCULOS DE PÁGINAS ESCOLARES -->
+            <div class="bloque vinculos">
+                <h2>Vínculos de páginas escolares</h2>
+                <p>Consulta las siguientes páginas para obtener información y acceder a los servicios escolares:</p>
+                <ul>
+                    <li><a href="https://cecytem.edomex.gob.mx/metepec" target="_blank">CECyTEM Plantel Metepec</a></li>
+                    <li><a href="https://cecytem.edomex.gob.mx/servicios_escolares" target="_blank">Servicios Escolares</a></li>
+                    <li><a href="https://cecytem.mx/deo/gui/LogIn.jsp" target="_blank">Sistema de Gestión Escolar</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICIOS DEL SISTEMA -->
+            <div class="bloque">
+                <h2>Servicios del sistema</h2>
+                <div class="tarjeta">
+                    <h3>Control de insumos</h3>
+                    <p>Llevar el conteo de hojas, tóner, plumas y demás papelería.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Reporte de equipo dañado</h3>
+                    <p>Documentar el equipo de cómputo e impresoras que no funcionan.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Seguimiento de maestros</h3>
+                    <p>Saber si los maestros están al corriente con sus horarios y su puntualidad.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Avisos</h3>
+                    <p>Comunicar lo importante de la coordinación.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ====== SERVICIOS ====== -->
+        <section id="servicios" class="seccion">
+            <div class="bloque">
+                <h2>Servicios</h2>
+
+                <div class="tarjeta">
+                    <h3>Control de insumos</h3>
+                    <p><strong>Qué es:</strong> Llevar el conteo de hojas, tóner, plumas y demás papelería.</p>
+                    <p><strong>Cómo se hace:</strong> Se registra cada entrada y salida en el formulario y el sistema descuenta la existencia.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Reporte de equipo dañado</h3>
+                    <p><strong>Qué es:</strong> Documentar el equipo de cómputo e impresoras que no funcionan.</p>
+                    <p><strong>Cómo se hace:</strong> Se llena el formulario con número de equipo, falla y fecha, y queda en la lista de avisos.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Seguimiento de maestros</h3>
+                    <p><strong>Qué es:</strong> Saber si los maestros están al corriente con sus horarios y su puntualidad.</p>
+                    <p><strong>Cómo se hace:</strong> Se consulta la lista de maestros y se marca su estado en cada periodo.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Avisos</h3>
+                    <p><strong>Qué es:</strong> Comunicar lo importante de la coordinación.</p>
+                    <p><strong>Cómo se hace:</strong> Solo se publican dos tipos: avisos de maestros y avisos de equipo dañado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== CONTACTO ====== -->
+        <section id="contacto" class="seccion">
+            <div class="bloque">
+                <h2>Contacto</h2>
+                <p>Coordinación Académica del plantel</p>
+                <p>Correo electrónico: plantel.metepec1@cecytem.mx</p>
+                <p>Horario de atención: lunes a viernes de 7:00 a.m. a 8:00 p.m.</p>
+
+                <h2>Envíanos un mensaje</h2>
+                <form action="guardar.php" method="post" onsubmit="return validarContacto();">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre">
+
+                    <label for="correo">Correo:</label>
+                    <input type="text" id="correo" name="correo">
+
+                    <label for="asunto">Asunto:</label>
+                    <select id="asunto" name="asunto">
+                        <option value="Maestros">Maestros</option>
+                        <option value="Equipo dañado">Equipo dañado</option>
+                    </select>
+
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+
+                    <p id="error" class="error"></p>
+                    <button type="submit" class="enviar">Enviar</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ====== PIE DE PÁGINA ====== -->
+    <footer>
+        <p>CECyTEM - Plantel Metepec</p>
+        <p>Coordinación Académica</p>
+        <p>Organización y Control de Recursos</p>
+    </footer>
+
+    <!-- ====== JAVASCRIPT ====== -->
+    <script>
+    // ====== GALERÍA ======
+    var fotos = [
+        { archivo: "img/foto1.jpg", pie: "Puerta de la Coordinación Académica" },
+        { archivo: "img/foto2.jpg", pie: "Interior de la oficina de Coordinación" }
+    ];
+
+    function verFoto(posicion) {
+        var grande = document.getElementById("fotoGrande");
+        if (!grande) return;
+        grande.src = fotos[posicion].archivo;
+        grande.alt = fotos[posicion].pie;
+        document.getElementById("pieFoto").textContent = fotos[posicion].pie;
+    }
+
+    // ====== RELOJ Y FECHA ======
+    function actualizarReloj() {
+        var caja = document.getElementById("reloj");
+        if (!caja) return;
+
+        var ahora = new Date();
+        var dias  = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+        var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
+                     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+        var hora = ahora.getHours();
+        var min  = ahora.getMinutes();
+        var seg  = ahora.getSeconds();
+        if (min < 10) { min = "0" + min; }
+        if (seg < 10) { seg = "0" + seg; }
+
+        var texto = dias[ahora.getDay()] + " " + ahora.getDate() + " de " +
+                    meses[ahora.getMonth()] + " de " + ahora.getFullYear() +
+                    " - " + hora + ":" + min + ":" + seg;
+
+        caja.textContent = texto;
+    }
+
+    // ====== CAMBIO DE SECCIONES ======
+    function mostrar(nombre, enlace) {
+        var secciones = document.querySelectorAll(".seccion");
+        for (var i = 0; i < secciones.length; i++) {
+            secciones[i].classList.remove("visible");
+        }
+        document.getElementById(nombre).classList.add("visible");
+
+        var enlaces = document.querySelectorAll("nav a");
+        for (var j = 0; j < enlaces.length; j++) {
+            enlaces[j].classList.remove("activo");
+        }
+        if (enlace) {
+            enlace.classList.add("activo");
+        }
+    }
+
+    // ====== VALIDACIÓN DEL FORMULARIO DE CONTACTO ======
+    function validarContacto() {
+        var nombre  = document.getElementById("nombre").value.trim();
+        var correo  = document.getElementById("correo").value.trim();
+        var mensaje = document.getElementById("mensaje").value.trim();
+        var error   = document.getElementById("error");
+
+        if (nombre === "") {
+            error.textContent = "Escribe tu nombre.";
+            return false;
+        }
+        if (correo.indexOf("@") === -1 || correo.indexOf(".") === -1) {
+            error.textContent = "Escribe un correo válido.";
+            return false;
+        }
+        if (mensaje === "") {
+            error.textContent = "Escribe el mensaje.";
+            return false;
+        }
+        error.textContent = "";
+        return true;
+    }
+
+    // ====== AL CARGAR ======
+    window.onload = function () {
+        var params  = new URLSearchParams(window.location.search);
+        var seccion = params.get("seccion") || "inicio";
+        var mensaje = params.get("mensaje") || "";
+
+        document.getElementById(seccion).classList.add("visible");
+        verFoto(0);
+        actualizarReloj();
+        setInterval(actualizarReloj, 1000);
+
+        if (mensaje !== "") {
+            var aviso = document.getElementById("aviso");
+            aviso.textContent = mensaje;
+            aviso.style.display = "block";
+        }
+    };
+    </script>
+
+</body>
+</html>
